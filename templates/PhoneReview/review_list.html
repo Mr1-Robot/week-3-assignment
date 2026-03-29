@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | Reviews{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Review Feed</p>
+        <h1>Latest phone reviews</h1>
+        <p class="page-copy">Public readers can browse every published review. Members can log in to manage new phone data and supporting resources.</p>
+    </div>
+    <div class="mini-stats">
+        <div><span>Brands</span><strong>{{ brand_count }}</strong></div>
+        <div><span>Models</span><strong>{{ phone_count }}</strong></div>
+        <div><span>Reviews</span><strong>{{ reviews|length }}</strong></div>
+    </div>
+</section>
+
+{% if reviews %}
+<section class="review-stack">
+    {% for review in reviews %}
+    <article class="review-card">
+        <div class="review-meta">
+            <p class="section-label">Published {{ review.date_published }}</p>
+            <h2>{{ review.title }}</h2>
+            <p>{{ review.article|truncatechars:260 }}</p>
+        </div>
+        <div class="review-side">
+            <div class="panel-block">
+                <h3>Phones covered</h3>
+                <ul class="tag-list">
+                    {% for phone in review.models_reviewed.all %}
+                    <li>{{ phone }}</li>
+                    {% empty %}
+                    <li>No linked model</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="panel-block">
+                <h3>Resources</h3>
+                <ul class="resource-list">
+                    {% for resource in review.resources.all %}
+                    <li><a href="{{ resource.url }}" target="_blank" rel="noreferrer">{{ resource.title }}</a></li>
+                    {% empty %}
+                    <li>No external resources yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="empty-state">
+    <h2>No phone reviews have been published yet.</h2>
+    <p>Create the first review from the admin panel to populate this page.</p>
+    <a class="button button-primary" href="/admin/">Open Admin</a>
+</section>
+{% endif %}
+{% endblock %}

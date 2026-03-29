@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | Sign Up{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <p class="eyebrow">New Member</p>
+        <h1>Create your Phone Radar account</h1>
+        <p class="page-copy">Sign up to publish reviews under each phone product page and access the member tools.</p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <label>
+                Username
+                {{ form.username }}
+            </label>
+            <label>
+                Password
+                {{ form.password1 }}
+            </label>
+            <label>
+                Confirm password
+                {{ form.password2 }}
+            </label>
+            <button type="submit" class="button button-primary">Create Account</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

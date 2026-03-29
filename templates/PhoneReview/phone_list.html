@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | Phones{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Phone Catalog</p>
+        <h1>Explore the tracked devices</h1>
+        <p class="page-copy">Open any phone to view the review feed and submit your own review when logged in.</p>
+    </div>
+</section>
+
+<section class="card-grid">
+    {% for phone in phones %}
+    <article class="feature-card phone-card">
+        {% with primary=phone.primary_image %}
+        <div class="product-visual">
+            {% if primary %}
+            <img src="{{ primary.image.url }}" alt="{{ primary.caption|default:phone }}">
+            {% else %}
+            <div class="product-empty">No product image uploaded</div>
+            {% endif %}
+        </div>
+        {% endwith %}
+        <p class="section-label">{{ phone.brand.name }}</p>
+        <h2><a href="{% url 'phone-detail' phone.pk %}">{{ phone.model_name }}</a></h2>
+        <p>{{ phone.platform }}</p>
+        <p class="meta-line">Launch date {{ phone.launch_date }}</p>
+        <a class="button button-secondary" href="{% url 'phone-detail' phone.pk %}">Open Product</a>
+    </article>
+    {% empty %}
+    <section class="empty-state">
+        <h2>No phones yet</h2>
+        <p>Add phone models from the admin panel to populate this catalog.</p>
+    </section>
+    {% endfor %}
+</section>
+{% endblock %}

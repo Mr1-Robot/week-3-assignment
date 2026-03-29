@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Mobile Radar</p>
+        <h1>Find the phones worth your attention before everyone else does.</h1>
+        <p class="hero-text">{{ required_message }} Explore public reviews, compare brands, and keep member publishing tools one tap away.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'review-list' %}">Browse Reviews</a>
+            {% if user.is_authenticated %}
+            <a class="button button-secondary" href="{% url 'member-area' %}">Open Member Area</a>
+            {% else %}
+            <a class="button button-secondary" href="{% url 'login' %}">Member Login</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="signal-card">
+            <span>Brands</span>
+            <strong>{{ brand_count }}</strong>
+        </div>
+        <div class="signal-card">
+            <span>Phone Models</span>
+            <strong>{{ phone_count }}</strong>
+        </div>
+        <div class="signal-card">
+            <span>Published Reviews</span>
+            <strong>{{ review_count }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="content-grid">
+    <article class="feature-card">
+        <p class="section-label">Editor Signal</p>
+        {% if featured_review %}
+        <h2>{{ featured_review.title }}</h2>
+        <p>{{ featured_review.article|truncatechars:180 }}</p>
+        <ul class="tag-list">
+            {% for phone in featured_review.models_reviewed.all %}
+            <li>{{ phone }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <h2>No featured review yet</h2>
+        <p>Use the admin site to create your first brand, model, and review. Once you publish one, this landing page will promote it here.</p>
+        {% endif %}
+    </article>
+
+    <article class="feature-card accent-card">
+        <p class="section-label">Member Workflow</p>
+        <h2>Review publishing stays gated behind authentication.</h2>
+        <ol class="flow-list">
+            <li>Log in as a member.</li>
+            <li>Open the member area or admin panel.</li>
+            <li>Add brands, phone models, reviews, and related resources.</li>
+        </ol>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="feature-card">
+        <p class="section-label">Fresh Devices</p>
+        <h2>Recently added phones</h2>
+        <ul class="content-list">
+            {% for phone in latest_phones %}
+            <li>
+                <a href="{% url 'phone-detail' phone.pk %}">{{ phone }}</a>
+                <span>{{ phone.platform }}</span>
+            </li>
+            {% empty %}
+            <li>No phones yet.</li>
+            {% endfor %}
+        </ul>
+    </article>
+    <article class="feature-card">
+        <p class="section-label">Brand Board</p>
+        <h2>Tracked manufacturers</h2>
+        <ul class="content-list">
+            {% for brand in latest_brands %}
+            <li>
+                <a href="{% url 'brand-list' %}">{{ brand.name }}</a>
+                <span>{{ brand.origin }}</span>
+            </li>
+            {% empty %}
+            <li>No brands yet.</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}

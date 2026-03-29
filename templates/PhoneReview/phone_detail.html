@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | {{ phone }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ phone.brand.name }}</p>
+        <h1>{{ phone.model_name }}</h1>
+        <p class="page-copy">{{ phone.platform }}{% if phone.operating_system %} | {{ phone.operating_system }}{% endif %}{% if phone.chipset %} | {{ phone.chipset }}{% endif %}</p>
+    </div>
+    <div class="mini-stats">
+        <div><span>Brand</span><strong>{{ phone.brand.name }}</strong></div>
+        <div><span>Launch</span><strong>{{ phone.launch_date }}</strong></div>
+    </div>
+</section>
+
+<section class="content-grid">
+    <article class="feature-card">
+        <p class="section-label">Gallery</p>
+        {% if phone.gallery_images.all %}
+        <div class="gallery-grid">
+            {% for image in phone.gallery_images.all %}
+            <figure class="gallery-card">
+                <img src="{{ image.image.url }}" alt="{{ image.caption|default:phone }}">
+                {% if image.caption %}
+                <figcaption>{{ image.caption }}</figcaption>
+                {% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="product-empty product-empty-large">No product images uploaded yet</div>
+        <p class="meta-line">No product images yet. Add gallery images from the admin panel.</p>
+        {% endif %}
+    </article>
+
+    <article class="feature-card">
+        <p class="section-label">Product Snapshot</p>
+        <h2>Device overview</h2>
+        <ul class="content-list">
+            <li><strong>Origin:</strong> <span>{{ phone.brand.origin }}</span></li>
+            <li><strong>Manufacturing since:</strong> <span>{{ phone.brand.manufacturing_since }}</span></li>
+            <li><strong>Platform:</strong> <span>{{ phone.platform }}</span></li>
+            <li><strong>Operating system:</strong> <span>{{ phone.operating_system|default:"Not specified" }}</span></li>
+            <li><strong>Chipset:</strong> <span>{{ phone.chipset|default:"Not specified" }}</span></li>
+        </ul>
+    </article>
+
+    <article class="feature-card accent-card">
+        <p class="section-label">Submit Review</p>
+        <h2>Share your verdict on {{ phone.model_name }}</h2>
+        {% if user.is_authenticated %}
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <label>
+                Review title
+                {{ form.title }}
+            </label>
+            <label>
+                Review
+                {{ form.article }}
+            </label>
+            <button type="submit" class="button button-primary">Publish Review</button>
+        </form>
+        {% else %}
+        <p>You must be logged in before submitting a review for this product.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'login' %}?next={{ request.path }}">Log In</a>
+            <a class="button button-secondary" href="{% url 'signup' %}">Create Account</a>
+        </div>
+        {% endif %}
+    </article>
+</section>
+
+<section class="review-stack">
+    {% for review in reviews %}
+    <article class="review-card">
+        <div class="review-meta">
+            <p class="section-label">Published {{ review.date_published }}</p>
+            <h2>{{ review.title }}</h2>
+            <p>{{ review.article }}</p>
+            <p class="meta-line">By {{ review.author|default:"Unknown author" }}</p>
+        </div>
+        <div class="review-side">
+            <div class="panel-block">
+                <h3>Resources</h3>
+                <ul class="resource-list">
+                    {% for resource in review.resources.all %}
+                    <li><a href="{{ resource.url }}" target="_blank" rel="noreferrer">{{ resource.title }}</a></li>
+                    {% empty %}
+                    <li>No external resources attached.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <section class="empty-state">
+        <h2>No reviews for {{ phone.model_name }} yet.</h2>
+        <p>Be the first member to publish one from the form above.</p>
+    </section>
+    {% endfor %}
+</section>
+{% endblock %}

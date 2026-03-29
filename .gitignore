@@ -1,0 +1,37 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Django runtime files
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# Environment and local config
+.env
+.env.*
+
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+
+# Type checker / tooling caches
+.mypy_cache/
+.ruff_cache/
+
+# macOS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Uploaded image thumbnails or temporary files
+*.tmp

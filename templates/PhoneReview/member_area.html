@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | Member Area{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Member Control Deck</p>
+        <h1>Manage the Phone Radar catalog</h1>
+        <p class="page-copy">Logged-in members can add new brands, phone models, reviews, and related resource links through the Django admin tools.</p>
+    </div>
+    <a class="button button-primary" href="/admin/">Open Admin Workspace</a>
+</section>
+
+<section class="content-grid">
+    <article class="feature-card">
+        <p class="section-label">Collection Status</p>
+        <div class="dashboard-grid">
+            <div class="signal-card">
+                <span>Brands</span>
+                <strong>{{ brand_count }}</strong>
+            </div>
+            <div class="signal-card">
+                <span>Models</span>
+                <strong>{{ phone_count }}</strong>
+            </div>
+            <div class="signal-card">
+                <span>Reviews</span>
+                <strong>{{ review_count }}</strong>
+            </div>
+        </div>
+    </article>
+
+    <article class="feature-card accent-card">
+        <p class="section-label">Publishing Checklist</p>
+        <ol class="flow-list">
+            <li>Create or update a brand entry.</li>
+            <li>Add the phone model with launch and platform details.</li>
+            <li>Publish a review and link the relevant phone models.</li>
+            <li>Attach external resources such as official product pages or benchmark links.</li>
+        </ol>
+    </article>
+</section>
+
+<section class="review-stack compact-stack">
+    <article class="feature-card">
+        <p class="section-label">Recent Reviews</p>
+        {% if recent_reviews %}
+        <ul class="member-review-list">
+            {% for review in recent_reviews %}
+            <li>
+                <strong>{{ review.title }}</strong>
+                <span>{{ review.date_published }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No reviews have been added yet. Start with the admin workspace.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

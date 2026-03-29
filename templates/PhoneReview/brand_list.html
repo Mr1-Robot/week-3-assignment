@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Radar | Brands{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Brand Directory</p>
+        <h1>Tracked phone brands</h1>
+        <p class="page-copy">Browse manufacturers, their origins, and the devices currently stored in Phone Radar.</p>
+    </div>
+</section>
+
+<section class="review-stack">
+    {% for brand in brands %}
+    <article class="feature-card">
+        <p class="section-label">{{ brand.origin }}</p>
+        <h2>{{ brand.name }}</h2>
+        <p>{{ brand.description|default:"No description available yet." }}</p>
+        <p class="meta-line">Manufacturing since {{ brand.manufacturing_since }}</p>
+        <ul class="tag-list">
+            {% for phone in brand.models.all %}
+            <li><a href="{% url 'phone-detail' phone.pk %}">{{ phone.model_name }}</a></li>
+            {% empty %}
+            <li>No phones added yet</li>
+            {% endfor %}
+        </ul>
+    </article>
+    {% empty %}
+    <section class="empty-state">
+        <h2>No brands yet</h2>
+        <p>Add brand entries from the admin panel to populate this page.</p>
+    </section>
+    {% endfor %}
+</section>
+{% endblock %}
